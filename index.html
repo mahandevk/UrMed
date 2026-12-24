@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1697a6">
+    <link rel="stylesheet" href="style.css">
+    <title>UrMed.com</title>
+</head>
+<body>
+    <main>
+        <h1>Ur<span>Med</span></h1>
+        <form class="search" role="search">
+            <label class="sr-only" for="search-input">Search</label>
+            <input id="search-input" name="q" type="search" placeholder="Search medicines, ingredients or symptoms" autocomplete="off">
+            <div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div>
+            <button type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.1-2.4 4.9 4.9"></path>
+                </svg>
+            </button>
+        </form>
+        <div class="top-actions">
+            <button class="cart" type="button" aria-label="Open cart" onclick="window.location.href='cart.html'">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H7"></path>
+                    <circle cx="9.5" cy="19" r="1"></circle>
+                    <circle cx="17" cy="19" r="1"></circle>
+                </svg>
+                <span class="cart-label">Cart</span>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+        <hr>
+        <section class="products" aria-label="Popular medicines">
+            <div class="medicine-banner">
+                <img src="c88b09c59b6f655b73e17e8c015f9bff.jpg" alt="A selection of medicines">
+                <div class="banner-content">
+                    <h2>Everyday Relief &amp; First Aid, Clearly Explained.</h2>
+                    <p>Browse over-the-counter medicines by need. Tap <strong>Info</strong> on any product to view active ingredients, dosage instructions, when to use it, and important precautions before adding to your cart.</p>
+                </div>
+                <button class="banner-button" type="button" data-scroll-target="medicine-catalogue">Medicines</button>
+            </div>
+            <header class="section-heading" id="medicine-catalogue">
+                <div>
+                    <p>Medicine catalogue</p>
+                    <h2>Popular medicines</h2>
+                </div>
+                <div class="heading-actions">
+                    <nav class="category-tabs" aria-label="Medicine categories">
+                        <button class="category-tab active" type="button" data-category="Home">Home</button>
+                        <button class="category-tab" type="button" data-category="Headache">Headache</button>
+                        <button class="category-tab" type="button" data-category="Fever">Fever</button>
+                        <button class="category-tab" type="button" data-category="Skin">Skin</button>
+                    </nav>
+                    <span>6 products</span>
+                </div>
+            </header>
+            <div class="no-results" id="no-results" hidden>
+                <strong>Sorry, we couldn't find that product.</strong>
+                <p>Try a medicine name, ingredient, or symptom.</p>
+            </div>
+            <article class="product-card skin-product giderm-product" data-id="giderm-urea" data-name="GiDerm Urea 30" data-price="1050" data-image="GiDermUrea30.avif" data-categories="Home Skin" data-search="giderm urea 30 skin cream moisturizer">
+                <div class="product-image">
+                    <img src="GiDermUrea30.avif" alt="GiDerm Urea 30 skin care">
+                </div>
+                <h2>GiDerm Urea 30</h2>
+                <p class="product-meta"><span>Urea 30% cream · 50g</span><strong>₱1,050</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+            <article class="product-card skin-product benzac-product" data-id="benzac-spots" data-name="Benzac Spots Treatment" data-price="1497.25" data-image="Watson BAU PDP-Benzac Spots Treatment 10_ 60g 2-dD9Nyjjq-zoom.avif" data-categories="Home Skin" data-search="benzac spots treatment 10 acne skin">
+                <div class="product-image">
+                    <img src="Watson BAU PDP-Benzac Spots Treatment 10_ 60g 2-dD9Nyjjq-zoom.avif" alt="Benzac Spots Treatment 10 percent">
+                </div>
+                <h2>Benzac Spots Treatment</h2>
+                <p class="product-meta"><span>10% gel · 60g</span><strong>₱1,497.25</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+            <article class="product-card skin-product" data-id="tfs-treatment" data-name="TFS Skin Treatment" data-price="495" data-image="FZU0129A_de30df27-224e-4541-abf2-f475eedf0fee_1200x1200.avif" data-categories="Home Skin" data-search="tfs skin treatment cream skin">
+                <div class="product-image">
+                    <img src="FZU0129A_de30df27-224e-4541-abf2-f475eedf0fee_1200x1200.avif" alt="TFS skin treatment">
+                </div>
+                <h2>TFS Skin Treatment</h2>
+                <p class="product-meta"><span>Repair skin / emulsion · 160ml</span><strong>₱495</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+            <article class="product-card biogesic-product" data-id="biogesic" data-name="Paracetamol Biogesic" data-price="2500" data-image="images.jpg" data-categories="Headache Fever" data-search="paracetamol biogesic 500 mg headache fever pain tablets">
+                <div class="product-image">
+                    <img src="images.jpg" alt="Paracetamol Biogesic tablets">
+                </div>
+                <h2>Paracetamol Biogesic</h2>
+                <p class="product-meta"><span>500 mg · box of 500</span><strong>₱2,500</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+            <article class="product-card middle-product" data-id="paracetamol" data-name="Tempra Forte" data-price="284" data-image="WTCPH-10083935-front-zoom.avif" data-categories="Headache Fever" data-search="tempra forte paracetamol 250 mg 120 ml syrup fever pain relief">
+                <div class="product-image">
+                    <img src="WTCPH-10083935-front-zoom.avif" alt="Paracetamol medicine packaging">
+                </div>
+                <h2>Tempra Forte</h2>
+                <p class="product-meta"><span>250mg/5mL · 120mL syrup</span><strong>₱284</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+            <article class="product-card philpara-product" data-id="philpara" data-name="Philpara Paracetamol" data-price="190" data-image="Philpara.webp" data-categories="Headache Fever" data-search="philpara paracetamol 500 mg headache fever pain tablets">
+                <div class="product-image">
+                    <img src="Philpara.webp" alt="Philpara Paracetamol tablets">
+                </div>
+                <h2>Philpara Paracetamol</h2>
+                <p class="product-meta"><span>500 mg · box of 100</span><strong>₱190</strong></p>
+                <button class="add-to-cart" type="button">Add to cart</button>
+                <div class="quantity-control" hidden>
+                    <button class="quantity-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+                    <span class="quantity-value" aria-live="polite">1</span>
+                    <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const cartCount = document.querySelector(".cart-count");
+        const categoryTabs = document.querySelectorAll(".category-tab");
+        const productCards = document.querySelectorAll(".product-card");
+        const sectionTitle = document.querySelector(".section-heading h2");
+        const productCount = document.querySelector(".heading-actions > span");
+        const searchForm = document.querySelector(".search");
+        const searchInput = document.querySelector("#search-input");
+        const noResults = document.querySelector("#no-results");
+        const suggestions = document.querySelector("#search-suggestions");
+
+        const suggestionTerms = [
+            { label: "Paracetamol Biogesic", terms: "paracetamol biogesic 500 mg headache fever pain tablets" },
+            { label: "Paracetamol", terms: "paracetamol 500 mg headache fever pain relief" },
+            { label: "Philpara Paracetamol", terms: "philpara paracetamol 500 mg headache fever pain tablets" },
+            { label: "GiDerm Urea 30", terms: "giderm urea 30 skin cream moisturizer" },
+            { label: "Benzac Spots Treatment", terms: "benzac spots treatment 10 acne skin" },
+            { label: "TFS Skin Treatment", terms: "tfs skin treatment cream" },
+            { label: "Headache", terms: "headache pain relief" },
+            { label: "Fever", terms: "fever pain relief" }
+        ];
+
+        const hideSuggestions = () => {
+            suggestions.hidden = true;
+            suggestions.innerHTML = "";
+        };
+
+        const showSuggestions = () => {
+            const query = searchInput.value.trim().toLowerCase();
+            if (!query) {
+                hideSuggestions();
+                return;
+            }
+
+            const matches = suggestionTerms.filter((item) =>
+                item.label.toLowerCase().includes(query) ||
+                item.terms.toLowerCase().includes(query)
+            ).slice(0, 5);
+
+            suggestions.innerHTML = "";
+            matches.forEach((item) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "suggestion-item";
+                button.setAttribute("role", "option");
+                button.removeAttribute("aria-label");
+                button.innerHTML = `<strong>${item.label}</strong><span class="suggestion-open" aria-hidden="true">&rarr;</span>`;
+                button.addEventListener("click", () => {
+                    searchInput.value = item.label;
+                    hideSuggestions();
+                    searchForm.requestSubmit();
+                });
+                suggestions.appendChild(button);
+            });
+
+            suggestions.hidden = matches.length === 0;
+        };
+
+        searchInput.addEventListener("input", showSuggestions);
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") hideSuggestions();
+        });
+        document.addEventListener("click", (event) => {
+            if (!searchForm.contains(event.target)) hideSuggestions();
+        });
+
+        const smoothScrollTo = (target, duration = 900) => {
+            const start = window.scrollY;
+            const destination = target.getBoundingClientRect().top + window.scrollY - 24;
+            const distance = destination - start;
+            let startTime;
+
+            const animate = (time) => {
+                if (!startTime) startTime = time;
+                const progress = Math.min((time - startTime) / duration, 1);
+                const ease = progress < 0.5
+                    ? 4 * progress * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+                window.scrollTo(0, start + distance * ease);
+                if (progress < 1) requestAnimationFrame(animate);
+            };
+
+            requestAnimationFrame(animate);
+        };
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            productCards.forEach((card) => {
+                const matches = query === "" || card.dataset.search.includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount += 1;
+            });
+
+            noResults.hidden = visibleCount !== 0;
+            sectionTitle.textContent = query ? `Search results for "${searchInput.value.trim()}"` : "Headache medicines";
+            productCount.textContent = `${visibleCount} products`;
+
+            smoothScrollTo(document.querySelector("#medicine-catalogue"));
+        });
+
+        document.querySelector(".banner-button").addEventListener("click", () => {
+            smoothScrollTo(document.querySelector("#medicine-catalogue"));
+        });
+
+        categoryTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                categoryTabs.forEach((item) => item.classList.remove("active"));
+                tab.classList.add("active");
+
+                const category = tab.dataset.category;
+                let visibleCount = 0;
+                if (category === "Home") {
+                    searchInput.value = "";
+                    noResults.hidden = true;
+                    sectionTitle.textContent = "Headache medicines";
+                }
+                productCards.forEach((card) => {
+                    const visible = category === "Home" || card.dataset.categories.includes(category);
+                    card.hidden = !visible;
+                    if (visible) visibleCount += 1;
+                });
+
+                sectionTitle.textContent = `${category} medicines`;
+                productCount.textContent = `${visibleCount} products`;
+            });
+        });
+
+        document.querySelectorAll(".product-card").forEach((card) => {
+            const addButton = card.querySelector(".add-to-cart");
+            const quantityControl = card.querySelector(".quantity-control");
+            const minusButton = card.querySelector(".quantity-minus");
+            const plusButton = card.querySelector(".quantity-plus");
+            const quantityValue = card.querySelector(".quantity-value");
+            const productId = card.dataset.id;
+
+            const getCart = () => JSON.parse(localStorage.getItem("urmedCart") || "{}");
+            const saveCart = (cart) => localStorage.setItem("urmedCart", JSON.stringify(cart));
+            const updateCartCount = () => {
+                const cart = getCart();
+                cartCount.textContent = String(Object.values(cart).reduce((sum, item) => sum + item.quantity, 0));
+            };
+            const setQuantity = (quantity) => {
+                const cart = getCart();
+                if (quantity > 0) {
+                    cart[productId] = {
+                        id: productId,
+                        name: card.dataset.name,
+                        price: Number(card.dataset.price),
+                        image: card.dataset.image,
+                        quantity
+                    };
+                } else {
+                    delete cart[productId];
+                }
+                saveCart(cart);
+                updateCartCount();
+            };
+
+            const savedQuantity = getCart()[productId]?.quantity || 0;
+            if (savedQuantity > 0) {
+                addButton.textContent = "Added";
+                addButton.disabled = true;
+                card.classList.add("quantity-active");
+                quantityControl.hidden = false;
+                quantityValue.textContent = String(savedQuantity);
+            }
+            updateCartCount();
+
+            addButton.addEventListener("click", () => {
+                addButton.textContent = "Added";
+                addButton.disabled = true;
+                card.classList.add("quantity-active");
+                quantityControl.hidden = false;
+                quantityValue.textContent = "1";
+                setQuantity(1);
+            });
+
+            minusButton.addEventListener("click", () => {
+                const quantity = Number(quantityValue.textContent);
+                if (quantity > 1) {
+                    quantityValue.textContent = String(quantity - 1);
+                    setQuantity(quantity - 1);
+                } else {
+                    quantityValue.textContent = "0";
+                    quantityControl.hidden = true;
+                    addButton.textContent = "Add to cart";
+                    addButton.disabled = false;
+                    card.classList.remove("quantity-active");
+                    setQuantity(0);
+                }
+            });
+
+            plusButton.addEventListener("click", () => {
+                const quantity = Number(quantityValue.textContent) + 1;
+                quantityValue.textContent = String(quantity);
+                setQuantity(quantity);
+            });
+
+            const productImage = card.querySelector(".product-image");
+            productImage.classList.add("clickable-product");
+            productImage.setAttribute("role", "link");
+            productImage.setAttribute("tabindex", "0");
+            productImage.setAttribute("aria-label", `Open ${card.dataset.name} details`);
+            productImage.addEventListener("click", () => {
+                window.location.href = `product.html?id=${productId}`;
+            });
+            productImage.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    window.location.href = `product.html?id=${productId}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
