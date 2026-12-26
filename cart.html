@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1697a6">
+    <link rel="stylesheet" href="style.css">
+    <title>UrMed Cart</title>
+</head>
+<body class="cart-page">
+    <header class="cart-header">
+        <a class="cart-brand" href="index.html" aria-label="Return to UrMed home">Ur<span>Med</span></a>
+        <a class="back-link" href="index.html">&larr; Continue shopping</a>
+    </header>
+
+    <main class="cart-layout">
+        <section>
+            <p class="cart-eyebrow">Your order</p>
+            <h1>Shopping cart</h1>
+            <div class="cart-items" id="cart-items"></div>
+        </section>
+
+        <aside class="order-summary">
+            <h2>Order summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₱0.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong id="delivery">₱65.00</strong>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="total">₱0.00</strong>
+            </div>
+            <div class="prescription-upload" id="prescription-upload" hidden>
+                <label for="prescription-file">Prescription required</label>
+                <p>Upload or take a clear photo of your prescription.</p>
+                <input id="prescription-file" type="file" accept="image/*" capture="environment">
+                <span class="prescription-status" id="prescription-status">No prescription uploaded</span>
+                <img class="prescription-preview" id="prescription-preview" alt="Prescription preview" hidden>
+            </div>
+            <button class="checkout-button" id="checkout-button" type="button" disabled>Proceed to checkout</button>
+        </aside>
+    </main>
+
+    <script>
+        const backLink = document.querySelector(".back-link");
+        backLink.addEventListener("click", () => {
+            backLink.classList.add("is-glowing");
+        });
+
+        const cartItems = document.querySelector("#cart-items");
+        const subtotal = document.querySelector("#subtotal");
+        const total = document.querySelector("#total");
+        const checkoutButton = document.querySelector("#checkout-button");
+        const prescriptionUpload = document.querySelector("#prescription-upload");
+        const prescriptionFile = document.querySelector("#prescription-file");
+        const prescriptionStatus = document.querySelector("#prescription-status");
+        const prescriptionPreview = document.querySelector("#prescription-preview");
+        const formatPeso = (value) => `₱${value.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        const getCart = () => {
+            const cart = JSON.parse(localStorage.getItem("urmedCart") || "{}");
+            const prices = {
+                biogesic: 2500,
+                paracetamol: 284,
+                philpara: 190,
+                "giderm-urea": 1050,
+                "benzac-spots": 1497.25,
+                "tfs-treatment": 495,
+                "saphlor-50": 400,
+                "ritemed-losartan": 810,
+                "saphlor-100": 600
+            };
+            Object.values(cart).forEach((item) => {
+                if (prices[item.id] !== undefined) item.price = prices[item.id];
+            });
+            localStorage.setItem("urmedCart", JSON.stringify(cart));
+            return cart;
+        };
+        const saveCart = (cart) => localStorage.setItem("urmedCart", JSON.stringify(cart));
+
+        const sendOrderEmail = async () => {
+            const cart = getCart();
+            const items = Object.values(cart);
+            if (items.length === 0) return;
+
+            const subtotalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const hasPrescription = localStorage.getItem("urmedPrescription") !== null;
+            const requiresPrescription = items.some((item) =>
+                ["saphlor-50", "ritemed-losartan", "saphlor-100"].includes(item.id)
+            );
+
+            const orderLines = items.map((item) =>
+                `${item.name} x ${item.quantity} - ${formatPeso(item.price * item.quantity)}`
+            );
+            const message = [
+                "New UrMed order",
+                "",
+                ...orderLines,
+                "",
+                `Subtotal: ${formatPeso(subtotalAmount)}`,
+                "Delivery: ₱65.00",
+                `Total: ${formatPeso(subtotalAmount + 65)}`,
+                `Prescription: ${requiresPrescription ? (hasPrescription ? "Uploaded" : "Not uploaded") : "Not required"}`,
+                "",
+                "ACCEPT ORDER:",
+                "mailto:mahandevk@gmail.com?subject=UrMed%20Order%20Accepted&body=I%20accept%20this%20order.",
+                "",
+                "DECLINE ORDER:",
+                "mailto:mahandevk@gmail.com?subject=UrMed%20Order%20Declined&body=I%20decline%20this%20order."
+            ].join("\n");
+
+                const formData = new URLSearchParams({
+                    _subject: "New UrMed order",
+                    _template: "table",
+                    _captcha: "false",
+                    message
+                });
+
+                fetch("https://formsubmit.co/ajax/mahandevk@gmail.com", {
+                    method: "POST",
+                    headers: { "Accept": "application/json" },
+                    body: formData
+                })
+                    .then((response) => {
+                        if (!response.ok) throw new Error(`Email service returned ${response.status}`);
+                        alert("Order submitted successfully.");
+                    })
+                    .catch((error) => {
+                        console.error("Order email failed:", error);
+                        alert("The order email could not be sent. Please try again.");
+                    });
+        };
+
+        const renderCart = () => {
+            const cart = getCart();
+            const items = Object.values(cart);
+            cartItems.innerHTML = "";
+
+            if (items.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <strong>Your cart is empty</strong>
+                        <p>Add a medicine to get started.</p>
+                        <a href="index.html">Browse medicines</a>
+                    </div>
+                `;
+                subtotal.textContent = "₱0.00";
+                total.textContent = "₱0.00";
+                document.querySelector("#delivery").textContent = "₱0.00";
+                checkoutButton.disabled = true;
+                return;
+            }
+
+            let sum = 0;
+            items.forEach((item) => {
+                sum += item.price * item.quantity;
+                const row = document.createElement("article");
+                row.className = "cart-item";
+                row.innerHTML = `
+                    <div class="cart-item-image"><img src="${item.image}" alt="${item.name}"></div>
+                    <div class="cart-item-info">
+                        <h2>${item.name}</h2>
+                        <p>${formatPeso(item.price)} each</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-quantity">
+                            <button type="button" data-action="minus" aria-label="Decrease ${item.name}">&minus;</button>
+                            <span>${item.quantity}</span>
+                            <button type="button" data-action="plus" aria-label="Increase ${item.name}">+</button>
+                        </div>
+                        <strong>${formatPeso(item.price * item.quantity)}</strong>
+                        <button class="remove-item" type="button" data-action="remove">Remove</button>
+                    </div>
+                `;
+
+                row.addEventListener("click", (event) => {
+                    const action = event.target.dataset.action;
+                    if (!action) return;
+                    const current = getCart();
+                    if (action === "plus") current[item.id].quantity += 1;
+                    if (action === "minus") current[item.id].quantity -= 1;
+                    if (action === "remove" || current[item.id].quantity <= 0) delete current[item.id];
+                    saveCart(current);
+                    renderCart();
+                });
+
+                cartItems.appendChild(row);
+            });
+
+            subtotal.textContent = formatPeso(sum);
+            total.textContent = formatPeso(sum + 65);
+            const requiresPrescription = items.some((item) =>
+                ["saphlor-50", "ritemed-losartan", "saphlor-100"].includes(item.id)
+            );
+            prescriptionUpload.hidden = !requiresPrescription;
+            if (!requiresPrescription) {
+                checkoutButton.disabled = false;
+            } else {
+                const hasPrescription = localStorage.getItem("urmedPrescription") !== null;
+                checkoutButton.disabled = !hasPrescription;
+                prescriptionStatus.textContent = hasPrescription
+                    ? "Prescription uploaded"
+                    : "No prescription uploaded";
+            }
+        };
+
+        prescriptionFile.addEventListener("change", () => {
+            const file = prescriptionFile.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                prescriptionStatus.textContent = "Please select an image";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                localStorage.setItem("urmedPrescription", String(reader.result));
+                prescriptionPreview.src = String(reader.result);
+                prescriptionPreview.hidden = false;
+                prescriptionStatus.textContent = "Prescription uploaded";
+                renderCart();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        checkoutButton.addEventListener("click", () => {
+            if (!checkoutButton.disabled) {
+                checkoutButton.classList.remove("is-clicked");
+                void checkoutButton.offsetWidth;
+                checkoutButton.classList.add("is-clicked");
+                window.setTimeout(() => checkoutButton.classList.remove("is-clicked"), 260);
+                sendOrderEmail();
+            }
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>
