@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1697a6">
+    <link rel="stylesheet" href="style.css">
+    <title>UrMed History</title>
+</head>
+<body class="cart-page">
+    <header class="cart-header">
+        <a class="cart-brand" href="index.html" aria-label="Return to UrMed home">Ur<span>Med</span></a>
+        <a class="back-link" href="index.html">&larr; Continue shopping</a>
+    </header>
+
+    <main class="cart-layout history-layout">
+        <section>
+            <p class="cart-eyebrow">Your activity</p>
+            <h1>Order history</h1>
+            <div class="cart-items" id="history-items"></div>
+            <button class="back-link clear-history" id="clear-history" type="button" hidden>Clear history</button>
+        </section>
+    </main>
+
+    <script>
+        const historyItems = document.querySelector("#history-items");
+        const clearHistoryButton = document.querySelector("#clear-history");
+
+        const renderHistory = () => {
+            const orders = JSON.parse(localStorage.getItem("urmedHistory") || "[]");
+            clearHistoryButton.hidden = orders.length === 0;
+
+            if (orders.length === 0) {
+                historyItems.innerHTML = `
+                    <div class="empty-cart">
+                        <strong>No order history yet</strong>
+                        <p>Your completed orders will appear here.</p>
+                        <a href="index.html">Browse medicines</a>
+                    </div>
+                `;
+                return;
+            }
+
+            historyItems.innerHTML = orders.map((order) => `
+                <article class="cart-item">
+                    <div class="cart-item-image"><img src="${order.items[0]?.image || ''}" alt="${order.items[0]?.name || 'Order'}"></div>
+                    <div class="cart-item-info">
+                        <h2>Order ${order.id}</h2>
+                        <p>${order.date}</p>
+                        <p>${order.items.map((item) => `${item.name} x ${item.quantity}`).join(", ")}</p>
+                        <strong>₱${Number(order.total || 0).toFixed(2)}</strong>
+                    </div>
+                </article>
+            `).join("");
+        };
+
+        clearHistoryButton.addEventListener("click", () => {
+            localStorage.removeItem("urmedHistory");
+            renderHistory();
+        });
+
+        renderHistory();
+    </script>
+</body>
+</html>
